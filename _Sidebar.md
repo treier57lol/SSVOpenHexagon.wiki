@@ -3,3 +3,4 @@
 * [Home](Home)
 ### Setup
 * [Building Instructions](Building-Instructions)
+* [Workshop Tutorial](Workshop-Tutorial)
