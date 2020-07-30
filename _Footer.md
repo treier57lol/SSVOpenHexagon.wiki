@@ -1,2 +1,1 @@
-### _Note:_
 _Not all info presented by the wiki is 100% correct, as it can be modified by all contributors. Vandalism within the wiki will be met with punishment in the form of blocking the individual responsible from access to this repository._
