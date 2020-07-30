@@ -1,1 +1,1 @@
-Currently available [here](https://openhexagon.org/workshop).
+Currently available [here](https://openhexagon.org/workshop). Will be moved here in the future.
