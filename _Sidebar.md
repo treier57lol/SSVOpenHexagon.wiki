@@ -1,0 +1,1 @@
+![](https://github.com/SuperV1234/SSVOpenHexagon/raw/master/art/librarylogo.png)
