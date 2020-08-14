@@ -1,5 +1,3 @@
-Currently available [here](https://openhexagon.org/workshop). Will be moved here in the future.
-
 *   [Workshop Tutorial](#workshop-tutorial)
     *   [Getting Started](#getting-started)
         *   [Prerequisites](#prerequisites)
@@ -18,12 +16,11 @@ Currently available [here](https://openhexagon.org/workshop). Will be moved here
     *   [Custom Wall Functions (cw_)](#custom-wall-functions-cw_)
     *   [Miscellaneous Functions](#miscellaneous-functions)
     *   [Where to get Help](#where-to-get-help)
+    *   [Footnotes](#footnotes)
 
 # Workshop Tutorial
 
 This document will guide you through the process of creating a new Open Hexagon level pack and upload it on the Steam Workshop.
-
-
 
 ## Getting Started
 
@@ -58,7 +55,7 @@ Therefore, the main unit of work that can be published and installed is a **pack
 ## Creating your First Custom Level
 
 The easiest way to get started is to subscribe to the ["Example Workshop Level
-"](https://steamcommunity.com/sharedfiles/filedetails/?id=2157745755) on the Steam Workshop, navigate to its contents (usually `C:/Program Files (x86)/Steam/steamapps/workshop/content/1358090/2157745755`), and copy-paste that folder into your `Open Hexagon/Packs/` folder[^where_is_open_hexagon_folder].
+"](https://steamcommunity.com/sharedfiles/filedetails/?id=2157745755) on the Steam Workshop, navigate to its contents (usually `C:/Program Files (x86)/Steam/steamapps/workshop/content/1358090/2157745755`), and copy-paste that folder into your `Open Hexagon/Packs/` folder<a href="#note1" id="note1ref"><sup>1</sup></a>.
 
 After that, rename the pasted `2157745755` to something else (e.g. `MyFirstPack`), and start exploring its contents with your favorite text editor (personally, I use [Visual Studio Code](https://code.visualstudio.com/)).
 
@@ -68,21 +65,13 @@ Start by taking a look at `pack.json` - there are multiple fields to change. Not
 
 After that, you should explore the other folders and see how things work. The `.json` and `.lua` files are commented, so you should have enough context to figure out how things are linked together and what role they play.
 
-The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](#lua-reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder[^will_dependency_management_change].
+The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](#lua-reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder<a href="#note2" id="note2ref"><sup>2</sup></a>.
 
-Now it's up to you! Explore the dependencies, experiment with the code, add your own music[^music_copyright_issues], and - when you're satisfied - share your pack on the workshop and ask for feedback from other players, in order to perfect it. Keep in mind that you can join our official Discord before or during level development to ask for help and share your ideas - see [Where to get Help](#where-to-get-help) for more information.
-
-[^will_dependency_management_change]: It is possible that in the future I will implement a solution to share dependencies between different packs, but that is not available yet and it is not a priority. For now, think of a level pack as a standalone self-contained entity.
-
-[^music_copyright_issues]: Please ensure that the music files you upload to the Steam Workshop are not protected by copyright laws. If they are, you should get explicit permission from the copyright owner for them to be used as a custom Open Hexagon level, and always credit the original artists as part of your workshop item description.
-
-
+Now it's up to you! Explore the dependencies, experiment with the code, add your own music<a href="#note3" id="note3ref"><sup>3</sup></a>, and - when you're satisfied - share your pack on the workshop and ask for feedback from other players, in order to perfect it. Keep in mind that you can join our official Discord before or during level development to ask for help and share your ideas - see [Where to get Help](#where-to-get-help) for more information.
 
 ## Uploading to the Steam Workshop
 
-The current recommended way of uploading your level to the Steam Workshop is to use the provided `OHWorkshopUploader.exe` command-line tool available in your Open Hexagon folder[^where_is_open_hexagon_folder].
-
-[^where_is_open_hexagon_folder]: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting "Properties", going to the "Local Files" tab, and then clicking on the "Browse Local Files" button.
+The current recommended way of uploading your level to the Steam Workshop is to use the provided `OHWorkshopUploader.exe` command-line tool available in your Open Hexagon folder<a href="#note4" id="note4ref"><sup>4</sup></a>.
 
 When running the tool, you'll see a few options:
 
@@ -100,17 +89,13 @@ If you intend to upload a brand new level, then write `0` and press *enter*. On 
 Successfully created new workshop item: 2165863494.
 ```
 
-Copy that id to your clipboard as you're going to need it for later. Once you have finished creating and testing your custom level, you should have a folder under `Packs/` containing all its data. To upload it, write `1` and press *enter*. You will be prompted to enter the workshop item id you want to upload data to - you should now paste the id you previously copied[^what_id_to_use].
-
-[^what_id_to_use]: Or any existing id for a workshop item you own, if you intend to update it rather than creating a new one.
+Copy that id to your clipboard as you're going to need it for later. Once you have finished creating and testing your custom level, you should have a folder under `Packs/` containing all its data. To upload it, write `1` and press *enter*. You will be prompted to enter the workshop item id you want to upload data to - you should now paste the id you previously copied<a href="#note5" id="note5ref"><sup>5</sup></a>.
 
 You will then be prompted to enter the path to the folder containing the data. Please insert an absolute path to the pack folder (e.g. `C:/MySteamLibrary/common/Open Hexagon/Packs/MyFirstPack`) and keep following the instructions on screen. Your data should now be uploaded to the workshop.
 
 Finally, you can write `2` and press *enter* to add a preview image to your workshop item. A 620x620 `.png` image is recommended for this task - you will need to provide an absolute path to the image similarly to what you have done in the previous step.
 
-
-
-# Lua Reference {#lua-reference}
+# Lua Reference
 
 Below is the full reference for all of the Lua functions that you can use in the entire game.
 
@@ -531,19 +516,20 @@ Below are the miscellaneous functions, which can have a variable prefix or no pr
 
 * **`void steam_unlockAchievement(string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
 
-
-## Where to get Help {#where-to-get-help}
+## Where to get Help
 
 The Open Hexagon community is active on the [official Discord server](https://discord.me/openhexagon). The server contains many channels, including `#pack-dev` which is dedicated to level pack developers (and is the recommended place to ask for help and share your progress and ideas), and `#source-dev` which is dedicated to development on the Open Hexagon engine (which is open-source and available [on GitHub](https://github.com/SuperV1234/SSVOpenHexagon/)).
 
 The official Discord server is also a great place to share your levels and get feedback before uploading them to the Steam Workshop.
 
-[^1]: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting “Properties”, going to the “Local Files” tab, and then clicking on the “Browse Local Files” button.
+## Footnotes
 
-[^2]: It is possible that in the future I will implement a solution to share dependencies between different packs, but that is not available yet and it is not a priority. For now, think of a level pack as a standalone self-contained entity.
+1: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting "Properties", going to the "Local Files" tab, and then clicking on the "Browse Local Files" button.<a id="note1" href="#note1ref">↩︎</a>
 
-[^3]: Please ensure that the music files you upload to the Steam Workshop are not protected by copyright laws. If they are, you should get explicit permission from the copyright owner for them to be used as a custom Open Hexagon level, and always credit the original artists as part of your workshop item description.
+2: It is possible that in the future I will implement a solution to share dependencies between different packs, but that is not available yet and it is not a priority. For now, think of a level pack as a standalone self-contained entity.<a id="note2" href="#note2ref">↩︎</a>
 
-[^4]: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting “Properties”, going to the “Local Files” tab, and then clicking on the “Browse Local Files” button.
+3: Please ensure that the music files you upload to the Steam Workshop are not protected by copyright laws. If they are, you should get explicit permission from the copyright owner for them to be used as a custom Open Hexagon level, and always credit the original artists as part of your workshop item description.<a id="note3" href="#note3ref">↩︎</a>
 
-[^5]: Or any existing id for a workshop item you own, if you intend to update it rather than creating a new one.
+4: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting "Properties", going to the "Local Files" tab, and then clicking on the "Browse Local Files" button.<a id="note4" href="#note4ref">↩︎</a>
+
+5: Or any existing id for a workshop item you own, if you intend to update it rather than creating a new one.<a id="note5" href="#note5ref">↩︎</a>
