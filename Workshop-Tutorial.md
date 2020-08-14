@@ -16,7 +16,6 @@
     *   [Custom Wall Functions (cw_)](#custom-wall-functions-cw_)
     *   [Miscellaneous Functions](#miscellaneous-functions)
     *   [Where to get Help](#where-to-get-help)
-    *   [Footnotes](#footnotes)
 
 # Workshop Tutorial
 
@@ -522,7 +521,7 @@ The Open Hexagon community is active on the [official Discord server](https://di
 
 The official Discord server is also a great place to share your levels and get feedback before uploading them to the Steam Workshop.
 
-## Footnotes
+***
 
 1: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting "Properties", going to the "Local Files" tab, and then clicking on the "Browse Local Files" button.<a id="note1" href="#note1ref">↩︎</a>
 
